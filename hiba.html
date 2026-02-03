@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Hiba 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(270deg, #ff6ec4, #7873f5, #ff9a9e);
+    background-size: 600% 600%;
+    animation: bgMove 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh) scale(0.8); opacity: 0;}
+    50% {opacity: 1;}
+    100% {transform: translateY(-10vh) scale(1.4); opacity: 0;}
+}
+
+.container {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,255,255,0.4);
+    animation: pop 1.2s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+h1 {
+    font-size: 38px;
+    color: white;
+    text-shadow: 0 0 15px rgba(255,255,255,0.9);
+    margin-bottom: 10px;
+}
+
+h3 {
+    color: #ffe6f0;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    padding: 14px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yes {
+    background: linear-gradient(45deg, #00ff87, #38f9d7);
+    color: #003d2c;
+    box-shadow: 0 0 20px #00ffb3;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {box-shadow: 0 0 15px #00ffb3;}
+    50% {box-shadow: 0 0 30px #00ffb3;}
+    100% {box-shadow: 0 0 15px #00ffb3;}
+}
+
+#no {
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Final screen */
+#final {
+    text-align: center;
+}
+
+#final h1 {
+    font-size: 42px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML=["💖","💘","💕","💗","✨"][Math.floor(Math.random()*5)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=5+Math.random()*5+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container" id="proposal">
+    <h3>A magical message from Ilyas Sadiki ( li gltelih 9bila rizqui hh) ❤️</h3>
+    <h1>Would you marry meeeeeeeee, Hiba? 💍</h1>
+
+    <div class="buttons">
+        <button id="yes">YES 💖</button>
+        <button id="no">NO 🙃</button>
+    </div>
+</div>
+
+<div class="container hidden" id="final">
+    <h1>🎉 Lalllllllllllllllllllaaaaaaaaaaaaaa Hiba My MANAAAA KNT 3ARFEK ATKHTARI YES HHHHHH (WTAHIYA L 3MII ABDESLAM FEN MAAKAN HHHH)🎉❤️💍</h1>
+    <h3>You just made my life magical ✨</h3>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const proposal = document.getElementById("proposal");
+const final = document.getElementById("final");
+
+// Initial random position
+function randomPosition() {
+    const x = Math.random() * (window.innerWidth - 140);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+randomPosition();
+
+// Cursor repulsion logic
+document.addEventListener("mousemove", (e) => {
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    const btnRect = noBtn.getBoundingClientRect();
+    const btnX = btnRect.left + btnRect.width / 2;
+    const btnY = btnRect.top + btnRect.height / 2;
+
+    const distance = Math.hypot(mouseX - btnX, mouseY - btnY);
+
+    // If cursor comes close → TELEPORT
+    if (distance < 120) {
+        randomPosition();
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    proposal.classList.add("hidden");
+    final.classList.remove("hidden");
+});
+</script>
+
+
+</body>
+</html>
